@@ -1,10 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 
 export default function ProductImageSlider({ images = [], productName }) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
   const touchStartX = useRef(null);
+  const imageButtonRef = useRef(null);
+  const closeButtonRef = useRef(null);
+  const restoreImageFocusRef = useRef(true);
   const reduceMotion = useReducedMotion();
   const imageCount = images.length;
   const currentIndex = imageCount ? activeIndex % imageCount : 0;
@@ -12,6 +16,29 @@ export default function ProductImageSlider({ images = [], productName }) {
   useEffect(() => {
     setActiveIndex(0);
   }, [images]);
+
+  useEffect(() => {
+    if (!lightboxOpen) return undefined;
+
+    closeButtonRef.current?.focus();
+
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setLightboxOpen(false);
+    };
+    const closeOnScroll = () => {
+      restoreImageFocusRef.current = false;
+      setLightboxOpen(false);
+    };
+
+    window.addEventListener('keydown', closeOnEscape);
+    window.addEventListener('scroll', closeOnScroll, { passive: true });
+    return () => {
+      window.removeEventListener('keydown', closeOnEscape);
+      window.removeEventListener('scroll', closeOnScroll);
+      if (restoreImageFocusRef.current) imageButtonRef.current?.focus();
+      restoreImageFocusRef.current = true;
+    };
+  }, [lightboxOpen]);
 
   const showImage = (index) => {
     setActiveIndex((index + imageCount) % imageCount);
@@ -50,12 +77,24 @@ export default function ProductImageSlider({ images = [], productName }) {
               exit={reduceMotion ? undefined : { opacity: 0 }}
               transition={{ duration: reduceMotion ? 0 : 0.2, ease: 'easeOut' }}
             >
-              <img
-                src={images[currentIndex]}
-                alt={`${productName}, image ${currentIndex + 1} of ${imageCount}`}
-                loading="lazy"
-                decoding="async"
-              />
+              <button
+                ref={imageButtonRef}
+                className="product-image-open"
+                type="button"
+                aria-label={`View ${productName} image ${currentIndex + 1} full size`}
+                aria-haspopup="dialog"
+                onClick={() => {
+                  restoreImageFocusRef.current = true;
+                  setLightboxOpen(true);
+                }}
+              >
+                <img
+                  src={images[currentIndex]}
+                  alt={`${productName}, image ${currentIndex + 1} of ${imageCount}`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
             </motion.div>
           </AnimatePresence>
         )}
@@ -91,6 +130,28 @@ export default function ProductImageSlider({ images = [], productName }) {
             ))}
           </div>
         </>
+      )}
+      {lightboxOpen && (
+        <div
+          className="product-lightbox"
+          role="dialog"
+          aria-label={`${productName} image preview`}
+        >
+          <button
+            ref={closeButtonRef}
+            className="product-lightbox-close"
+            type="button"
+            aria-label="Close image preview"
+            onClick={() => setLightboxOpen(false)}
+          >
+            <X size={24} strokeWidth={1.7} aria-hidden="true" />
+          </button>
+          <img
+            className="product-lightbox-image"
+            src={images[currentIndex]}
+            alt={`${productName}, image ${currentIndex + 1} of ${imageCount}`}
+          />
+        </div>
       )}
     </div>
   );

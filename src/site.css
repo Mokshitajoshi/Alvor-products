@@ -551,6 +551,16 @@ p {
   transition: transform 320ms ease;
 }
 
+.product-image-open {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
 .product-slider-image-frame img {
   display: block;
   width: 100%;
@@ -591,6 +601,44 @@ p {
 
 .product-slider-arrow.is-next {
   right: 7px;
+}
+
+.product-lightbox {
+  position: fixed;
+  z-index: 30;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: min(88vw, 560px);
+  max-height: 80vh;
+  padding: 40px 18px 18px;
+  border: 1px solid #dedacc;
+  background: var(--ivory);
+  transform: translate(-50%, -50%);
+}
+
+.product-lightbox-close {
+  position: absolute;
+  z-index: 1;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  color: #111;
+  background: transparent;
+  cursor: pointer;
+}
+
+.product-lightbox-image {
+  display: block;
+  max-width: 100%;
+  max-height: calc(80vh - 60px);
+  object-fit: contain;
 }
 
 .product-slider-dots {
