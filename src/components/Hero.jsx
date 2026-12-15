@@ -32,7 +32,7 @@ export default function Hero() {
         key={isMobile ? 'mobile-hero' : 'desktop-hero'}
         className="hero-video"
         src={isMobile ? mobileVideo : desktopVideo}
-        poster="/assets/haldi%20powder.jpg"
+        poster="/assets/Haldi%20powder.png"
         autoPlay={!reduceMotion}
         muted
         loop

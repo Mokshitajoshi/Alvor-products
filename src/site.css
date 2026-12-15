@@ -65,8 +65,8 @@ textarea:focus-visible {
   justify-content: space-between;
   padding: 0 clamp(24px, 6.25vw, 100px);
   border-bottom: 1px solid transparent;
-  background: rgba(248, 246, 239, 0.76);
-  backdrop-filter: blur(12px);
+  background: transparent;
+  backdrop-filter: none;
   transition: background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
 }
 
@@ -87,7 +87,17 @@ textarea:focus-visible {
   width: 130px;
   height: 65px;
   object-fit: contain;
-  mix-blend-mode: multiply;
+  mix-blend-mode: normal;
+}
+
+.site-header:not(.is-scrolled) .nav-link,
+.site-header:not(.is-scrolled) .menu-toggle {
+  color: white;
+}
+
+.site-header:not(.is-scrolled) .nav-link:hover,
+.site-header:not(.is-scrolled) .nav-link[aria-current='location'] {
+  color: white;
 }
 
 .main-nav {
@@ -962,6 +972,10 @@ p {
 
   .main-nav.is-open {
     display: flex;
+  }
+
+  .site-header:not(.is-scrolled) .main-nav.is-open .nav-link {
+    color: var(--forest);
   }
 
   .nav-link {

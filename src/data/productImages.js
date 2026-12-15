@@ -23,9 +23,11 @@ function getImageOrder(path) {
   return order === -1 ? imageOrder.length : order;
 }
 
-export function getProductImages(productId, fallbackImage) {
+export function getProductImages(productId, fallbackImages) {
   const discoveredImages = productImagesById[productId];
-  if (!discoveredImages?.length) return [fallbackImage];
+  if (!discoveredImages?.length) {
+    return Array.isArray(fallbackImages) ? fallbackImages : [fallbackImages];
+  }
 
   return [...discoveredImages]
     .sort((first, second) => (
