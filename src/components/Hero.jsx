@@ -32,7 +32,7 @@ export default function Hero() {
         key={isMobile ? 'mobile-hero' : 'desktop-hero'}
         className="hero-video"
         src={isMobile ? mobileVideo : desktopVideo}
-        poster="/assets/Haldi%20powder.png"
+        poster="/assets/about.jpg"
         autoPlay={!reduceMotion}
         muted
         loop
@@ -48,7 +48,7 @@ export default function Hero() {
         </motion.p>
         <h1 id="hero-title">
           <motion.span className="hero-headline-line" {...enter(22, 0.18)}>
-            Everyday Goodness,
+            Everyday<br className="hero-mobile-break" /> Goodness,
           </motion.span>
           <motion.span className="hero-headline-line hero-headline-accent" {...enter(22, 0.34)}>
             Naturally.
