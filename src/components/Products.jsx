@@ -28,6 +28,17 @@ export default function Products() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const closeExpandedProduct = () => {
+      setExpandedProductId((currentProductId) => (
+        currentProductId === null ? currentProductId : null
+      ));
+    };
+
+    window.addEventListener('scroll', closeExpandedProduct, { passive: true });
+    return () => window.removeEventListener('scroll', closeExpandedProduct);
+  }, []);
+
   const toggleProduct = (productId) => {
     setExpandedProductId((currentProductId) => (
       currentProductId === productId ? null : productId
@@ -40,10 +51,11 @@ export default function Products() {
         <div className="section-heading">
           <div>
             <p className="eyebrow">Our Product Range</p>
-            <h2 id="products-title">The Essentials of Every Indian Kitchen.</h2>
+            <h2 id="products-title">Essentials for Every Home.</h2>
           </div>
           <p className="section-intro">
-            Explore our range of spices and masalas, thoughtfully presented for everyday cooking.
+            Explore our range of kitchen staples and household care products, thoughtfully brought
+            together for modern Indian homes.
           </p>
         </div>
 

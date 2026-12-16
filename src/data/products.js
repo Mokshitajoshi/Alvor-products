@@ -5,6 +5,7 @@ export const productCategories = [
   { id: 'signature-masalas', title: 'Signature Masalas' },
   { id: 'whole-spices-herbs', title: 'Whole Spices & Herbs' },
   { id: 'other-kitchen-essentials', title: 'Other Kitchen Essentials' },
+  { id: 'home-essentials', title: 'Home Essentials' },
 ];
 
 export const products = [
@@ -36,7 +37,7 @@ export const products = [
     id: 'kalimirch-powder',
     name: 'Kalimirch Powder',
     categoryId: 'everyday-spice-powders',
-    images: getProductImages('kalimirch-powder', 'kalimirch powder.png'),
+    images: getProductImages('kalimirch-powder', 'kalimirch p.png'),
     description: 'Finely ground black pepper for added spice.',
     packSizes: ['50g'],
   },
@@ -92,7 +93,7 @@ export const products = [
     id: 'chat-masala',
     name: 'Chat Masala',
     categoryId: 'signature-masalas',
-    images: getProductImages('chat-masala', ['chaat Masala.png', 'chaat masala sizes.png']),
+    images: getProductImages('chat-masala', ['chaat masala.png', 'chaat masala sizes.png']),
     description: 'Tangy seasoning for snacks and chaats.',
     packSizes: ['50g', '200g'],
   },
@@ -183,5 +184,21 @@ export const products = [
     images: getProductImages('soya-chhoti', 'soya chhoti.png'),
     description: 'Small soya chunks for quick and easy cooking.',
     packSizes: ['200g'],
+  },
+  {
+    id: 'besan',
+    name: 'Besan',
+    categoryId: 'other-kitchen-essentials',
+    images: getProductImages('besan', ['besan.png', 'besan sizes.png']),
+    description: 'Finely ground gram flour for delicious everyday cooking.',
+    packSizes: ['500g'],
+  },
+  {
+    id: 'detergent',
+    name: 'Detergent Powder',
+    categoryId: 'home-essentials',
+    images: getProductImages('detergent', ['detergent.png', 'detergent sizes.png']),
+    description: 'Detergent powder for everyday laundry care.',
+    packSizes: ['500g', '1kg'],
   },
 ];

@@ -48,14 +48,14 @@ export default function Hero() {
         </motion.p>
         <h1 id="hero-title">
           <motion.span className="hero-headline-line" {...enter(22, 0.18)}>
-            Everyday<br className="hero-mobile-break" /> Goodness,
+            Rooted in<br className="hero-mobile-break" /> Tradition,
           </motion.span>
           <motion.span className="hero-headline-line hero-headline-accent" {...enter(22, 0.34)}>
-            Naturally.
+          Made for Today.
           </motion.span>
         </h1>
         <motion.p className="hero-description" {...enter(12, 0.52)}>
-          Bringing the goodness of everyday spices and kitchen essentials closer to every home.
+          Bringing together the richness of Indian kitchens and the essentials of everyday living.
         </motion.p>
         <motion.div className="hero-actions" {...enter(10, 0.7)}>
           <a className="button button-gold" href="#products">
@@ -73,3 +73,5 @@ export default function Hero() {
     </section>
   );
 }
+
+

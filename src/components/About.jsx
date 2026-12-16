@@ -30,15 +30,15 @@ export default function About() {
         viewport={{ once: true, amount: 0.35 }}
       >
         <motion.p className="eyebrow" variants={reduceMotion ? undefined : revealItem}>
-          About ALVOR
+          ABOUT ALVOR
         </motion.p>
         <motion.h2 id="about-title" variants={reduceMotion ? undefined : revealItem}>
-          Goodness That Belongs in Every Kitchen.
+          Inspired by the Way We Live.
         </motion.h2>
         <motion.p className="body-copy" variants={reduceMotion ? undefined : revealItem}>
-          ALVOR Products Pvt. Ltd. brings together a range of everyday kitchen essentials, including
-          spices and masalas that are an integral part of Indian cooking. Our aim is to bring these
-          familiar essentials closer to the kitchens and people who use them every day.
+          ALVOR Products Pvt. Ltd. brings together products that are an integral part of Indian
+          households. From traditional spices and pantry staples to household care, our focus is on
+          making quality products more accessible to homes and businesses alike.
         </motion.p>
       </motion.div>
       <motion.div
@@ -50,8 +50,8 @@ export default function About() {
       >
         <img
           className="about-photo"
-          src="/assets/about.jpg"
-          alt="Whole spices and masala ingredients arranged on a wooden surface"
+          src="/assets/about.png"
+          alt="Traditional spices alongside folded household linens and a wooden scoop"
           loading="lazy"
           decoding="async"
         />

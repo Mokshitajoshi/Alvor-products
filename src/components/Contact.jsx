@@ -20,10 +20,9 @@ export default function Contact() {
     <section className="contact section-wrap" id="contact" aria-labelledby="contact-title">
       <motion.div className="contact-copy" {...reveal()}>
         <p className="eyebrow">Get in touch</p>
-        <h2 id="contact-title">Good Food Begins with a Conversation.</h2>
+        <h2 id="contact-title">Every Connection Matters.</h2>
         <p>
-          Whether you&apos;re exploring our products for your home, retail store or distribution
-          business, we&apos;d love to hear from you.
+          Whether you're discovering our products for your home or exploring opportunities to grow with ALVOR, we'd love to hear from you.
         </p>
       </motion.div>
       <motion.div className="contact-actions" {...reveal(reduceMotion ? 0 : 0.12)}>

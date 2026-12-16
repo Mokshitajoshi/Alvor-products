@@ -1,6 +1,9 @@
+import { ArrowUp } from 'lucide-react';
+
 const footerLinks = [
   { label: 'Home', href: '#home' },
   { label: 'Our Products', href: '#products' },
+  { label: 'Get in Touch', href: '#contact' },
 ];
 
 export default function Footer() {
@@ -14,7 +17,7 @@ export default function Footer() {
           <div className="footer-brand-copy">
             <p className="footer-tagline">Everyday Goodness.</p>
             <p className="footer-description">
-              Bringing everyday spices and kitchen essentials closer to every home.
+              Rooted in Indian traditions. Designed for modern homes.
             </p>
           </div>
         </div>
@@ -26,6 +29,9 @@ export default function Footer() {
       </div>
       <div className="footer-bottom">
         <p className="copyright">© 2026 ALVOR Products Pvt. Ltd. All Rights Reserved.</p>
+        <a className="footer-top-link" href="#home" aria-label="Back to top" title="Back to top">
+          <ArrowUp size={16} strokeWidth={1.8} aria-hidden="true" />
+        </a>
       </div>
     </footer>
   );
